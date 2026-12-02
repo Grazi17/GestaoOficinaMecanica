@@ -1,6 +1,6 @@
 # Sistema de Gestão de Oficina Mecânica
 
-Sistema desktop em Java para gerenciamento de uma oficina mecânica, desenvolvido para a disciplina de **Orientação a Objetos 2** do curso de Tecnologia em Análise e Desenvolvimento de Sistemas (UTFPR – Campus Ponta Grossa).
+Sistema desktop em Java para gerenciamento de uma oficina mecânica, desenvolvido pelas alunas Fernanda Michelis Mantuani e Grazieli Geovana Haas para a disciplina de **Orientação a Objetos 2** do curso de Tecnologia em Análise e Desenvolvimento de Sistemas (UTFPR – Campus Ponta Grossa).
 
 ## Tecnologias Utilizadas
 - **Java 17** e **Java Swing** (Interface Gráfica)
