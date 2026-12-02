@@ -20,7 +20,7 @@ import enums.SituacaoOS;
 
 public class OrdemServicoService {
 
-    // HU 15: Abrir nova Ordem de Servico
+  
     public void abrirOrdemServico(OrdemServicoDTO os) throws SQLException, IOException {
         Connection conn = null;
         try {
@@ -76,7 +76,7 @@ public class OrdemServicoService {
         }
     }
 
-    // HU 16: Adicionar servico ativo a uma OS aberta/em andamento
+
     public double adicionarServico(int osCodigo, int servicoCodigo) throws SQLException, IOException {
         Connection conn = null;
         try {
@@ -112,7 +112,7 @@ public class OrdemServicoService {
         }
     }
 
-    // HU 16: Adicionar peca verificando disponibilidade em estoque e recalculando total
+    
     public double adicionarPeca(int osCodigo, int pecaCodigo, int quantidade) throws SQLException, IOException {
         Connection conn = null;
         try {
@@ -156,7 +156,7 @@ public class OrdemServicoService {
         }
     }
 
-    // HU 16: Atribuir mecanico ativo a OS
+   
     public void adicionarMecanico(int osCodigo, int mecanicoCodigo) throws SQLException, IOException {
         try {
             Connection conn = BancoDados.conectar();
@@ -220,7 +220,6 @@ public class OrdemServicoService {
         }
     }
 
-    // HU 17: Atualizar situacao da OS respeitando fluxo valido
     public void atualizarSituacao(int osCodigo, SituacaoOS novaSituacao, String observacao) throws SQLException, IOException {
         Connection conn = null;
         try {
@@ -265,7 +264,7 @@ public class OrdemServicoService {
         }
     }
 
-    // HU 18: Cancelar OS e liberar pecas reservadas
+   
     public void cancelarOrdemServico(int osCodigo, String motivo) throws SQLException, IOException {
         Connection conn = null;
         try {
@@ -305,7 +304,7 @@ public class OrdemServicoService {
         }
     }
 
-    // HU 22: Consulta usada pela Thread com conexao isolada
+   
     public List<String> buscarOrdensAtrasadas() throws SQLException, IOException {
         Connection conn = null;
         try {

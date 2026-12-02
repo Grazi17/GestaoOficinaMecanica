@@ -17,7 +17,7 @@ public class RelatorioDAO {
         this.conn = conn;
     }
 
-    // HU 20: Faturamento por periodo (pagamentos recebidos)
+    
     public List<Object[]> buscarFaturamentoPorPeriodo(LocalDate inicio, LocalDate fim) throws SQLException {
         PreparedStatement st = null;
         ResultSet rs = null;
@@ -54,7 +54,7 @@ public class RelatorioDAO {
         }
     }
 
-    // HU 20: Servicos mais realizados
+   
     public List<Object[]> buscarServicosMaisRealizados() throws SQLException {
         PreparedStatement st = null;
         ResultSet rs = null;
@@ -86,7 +86,7 @@ public class RelatorioDAO {
         }
     }
 
-    // HU 20: Pecas mais utilizadas
+   
     public List<Object[]> buscarPecasMaisUtilizadas() throws SQLException {
         PreparedStatement st = null;
         ResultSet rs = null;

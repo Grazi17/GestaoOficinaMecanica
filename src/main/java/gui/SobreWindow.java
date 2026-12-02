@@ -27,6 +27,7 @@ public class SobreWindow extends JFrame {
             "UTFPR - Campus Ponta Grossa<br>" +
             "Tecnologia em Análise e Desenvolvimento de Sistemas<br>" +
             "Disciplina: Orientação a Objetos 2<br><br>" +
+            "Alunas: Fernanda Michelis Mantuani e Grazieli Geovana Haas<br>" +
             "Arquitetura em Camadas | JDBC PostgreSQL | Threads | XLS | Logs" +
             "</center></html>",
             SwingConstants.CENTER

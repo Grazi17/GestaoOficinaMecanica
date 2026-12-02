@@ -63,7 +63,7 @@ public class RelatorioService {
         }
     }
 
-    // Exporta os dados exibidos na tabela de qualquer relatorio para arquivo .xls
+   
     public File exportarParaXLS(File arquivoDestino, String nomeAba,
                                 String[] colunas, List<Object[]> dados) throws IOException {
         if (arquivoDestino == null) {

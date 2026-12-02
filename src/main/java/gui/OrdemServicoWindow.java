@@ -46,13 +46,13 @@ public class OrdemServicoWindow extends JFrame {
 
     private JTabbedPane abas;
 
-    // Aba 1: Abertura e listagem (HU 15)
+   
     private JComboBox<ClienteDTO> cbCliente;
     private JComboBox<VeiculoDTO> cbVeiculo;
     private JTextField txtDataEntrada, txtKm, txtProblemas, txtDiagnostico, txtObsAbertura;
     private JTable tblOrdens;
 
-    // Aba 2: Itens, situacao e cancelamento (HUs 16, 17 e 18)
+   
     private JLabel lblOsSelecionada;
     private JComboBox<ServicoDTO> cbServicos;
     private JComboBox<PecaDTO> cbPecas;
@@ -166,10 +166,10 @@ public class OrdemServicoWindow extends JFrame {
         lblOsSelecionada.setFont(new Font("SansSerif", Font.BOLD, 14));
         painel.add(lblOsSelecionada, BorderLayout.NORTH);
 
-        // Painel de inclusao de itens + alteracao de situacao
+        
         JPanel controles = new JPanel(new GridLayout(4, 1, 6, 6));
 
-        // Servico
+    
         JPanel pServ = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pServ.setBorder(BorderFactory.createTitledBorder("Adicionar Serviço (apenas ativos)"));
         cbServicos = new JComboBox<>();
@@ -178,7 +178,6 @@ public class OrdemServicoWindow extends JFrame {
         pServ.add(cbServicos);
         pServ.add(btnAddServ);
 
-        // Peca
         JPanel pPeca = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pPeca.setBorder(BorderFactory.createTitledBorder("Adicionar Peça (valida estoque)"));
         cbPecas = new JComboBox<>();
@@ -190,7 +189,7 @@ public class OrdemServicoWindow extends JFrame {
         pPeca.add(txtQtdPeca);
         pPeca.add(btnAddPeca);
 
-        // Mecanico
+       
         JPanel pMec = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pMec.setBorder(BorderFactory.createTitledBorder("Atribuir Mecânico (apenas ativos)"));
         cbMecanicos = new JComboBox<>();
@@ -199,7 +198,7 @@ public class OrdemServicoWindow extends JFrame {
         pMec.add(cbMecanicos);
         pMec.add(btnAddMec);
 
-        // Situacao e Cancelamento (HUs 17 e 18)
+        
         JPanel pSit = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pSit.setBorder(BorderFactory.createTitledBorder("Alterar Situação / Cancelar OS"));
         cbNovaSituacao = new JComboBox<>(new SituacaoOS[] {
@@ -223,7 +222,7 @@ public class OrdemServicoWindow extends JFrame {
         controles.add(pMec);
         controles.add(pSit);
 
-        // Resumo dos itens e historico
+      
         JPanel detalhes = new JPanel(new GridLayout(1, 2, 8, 8));
         txtResumoItens = new JTextArea();
         txtResumoItens.setEditable(false);

@@ -28,7 +28,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         this.conn = conn;
     }
 
-    // HU 15: Abrir nova Ordem de Servico (inicia sempre como ABERTA)
+    
     @Override
     public int cadastrar(OrdemServicoDTO os) throws SQLException {
         PreparedStatement st = null;
@@ -66,7 +66,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // Listar todas as Ordens de Servico com dados do veiculo e cliente
+    
     @Override
     public List<OrdemServicoDTO> buscarTodos() throws SQLException {
         PreparedStatement st = null;
@@ -94,7 +94,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // Buscar Ordem de Servico pelo codigo
+    
     @Override
     public OrdemServicoDTO buscarPorCodigo(Integer codigo) throws SQLException {
         PreparedStatement st = null;
@@ -122,7 +122,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // Atualizar dados descritivos da OS
+    
     @Override
     public int atualizar(OrdemServicoDTO os) throws SQLException {
         PreparedStatement st = null;
@@ -147,7 +147,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // Excluir OS pelo codigo (uso restrito pelo contrato DAO)
+    
     @Override
     public int excluir(Integer codigo) throws SQLException {
         PreparedStatement st = null;
@@ -161,7 +161,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // HU 19 e 20: Buscar Ordens de Servico por situacao (ex: listar apenas CONCLUIDA para pagamento)
+    
     public List<OrdemServicoDTO> buscarPorSituacao(SituacaoOS situacao) throws SQLException {
         PreparedStatement st = null;
         ResultSet rs = null;
@@ -190,7 +190,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // HU 20: Buscar Ordens de Servico por periodo e situacao opcional (para relatorios)
+    
     public List<OrdemServicoDTO> buscarPorPeriodoESituacao(LocalDate dataInicio, LocalDate dataFim,
                                                            SituacaoOS situacao) throws SQLException {
         PreparedStatement st = null;
@@ -230,7 +230,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // ======================== ITENS DA ORDEM DE SERVICO (HU 16) ========================
+    
 
     public void adicionarServico(int osCodigo, int servicoCodigo, double valorUnitario) throws SQLException {
         PreparedStatement st = null;
@@ -252,7 +252,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         PreparedStatement st = null;
 
         try {
-            // Se a peca ja estiver na OS, apenas soma a quantidade
+            
             st = conn.prepareStatement(
                 "INSERT INTO os_peca (os_codigo, peca_codigo, quantidade, preco_unitario) " +
                 "VALUES (?, ?, ?, ?) " +
@@ -285,7 +285,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // Recalcula e persiste o valor total estimado (servicos + pecas)
+   
     public double recalcularValorTotal(int osCodigo) throws SQLException {
         PreparedStatement stUpdate = null;
         PreparedStatement stSelect = null;
@@ -352,7 +352,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // Retorna as pecas vinculadas a OS (no campo quantidadeDisponivel vai a quantidade usada na OS)
+    
     public List<PecaDTO> buscarPecasDaOS(int osCodigo) throws SQLException {
         PreparedStatement st = null;
         ResultSet rs = null;
@@ -417,7 +417,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // HU 14: Verificar quantidade comprometida em OS ainda nao finalizadas
+    
     public int buscarQuantidadeComprometidaPeca(int pecaCodigo) throws SQLException {
         PreparedStatement st = null;
         ResultSet rs = null;
@@ -443,9 +443,6 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // ======================== SITUACAO, HISTORICO E CANCELAMENTO (HU 17 e 18) ========================
-
-    // HU 17: Atualizar situacao da OS e gravar data_inicio_execucao quando iniciar
     public int atualizarSituacao(int osCodigo, SituacaoOS novaSituacao, String observacoes) throws SQLException {
         PreparedStatement st = null;
 
@@ -473,7 +470,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // HU 17: Registrar data, hora e observacao de cada alteracao de situacao
+    
     public void registrarHistorico(int osCodigo, SituacaoOS situacaoAnterior,
                                    SituacaoOS situacaoNova, String observacao) throws SQLException {
         PreparedStatement st = null;
@@ -527,7 +524,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // HU 18: Cancelar OS registrando o motivo
+    
     public int cancelar(int osCodigo, String motivoCancelamento) throws SQLException {
         PreparedStatement st = null;
 
@@ -545,7 +542,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // HU 18: Devolver ao estoque as pecas reservadas para a OS cancelada
+    
     public int liberarPecasDaOS(int osCodigo) throws SQLException {
         PreparedStatement st = null;
 
@@ -563,7 +560,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // ======================== MONITORAMENTO EM THREAD (HU 22) ========================
+  
 
     public List<String> buscarOrdensAtrasadas() throws SQLException {
         PreparedStatement st = null;
@@ -607,7 +604,7 @@ public class OrdemServicoDAO implements DAO<OrdemServicoDTO, Integer> {
         }
     }
 
-    // ======================== AUXILIAR ========================
+   
 
     private OrdemServicoDTO instanciarOrdemServico(ResultSet rs) throws SQLException {
         ClienteDTO cliente = new ClienteDTO();
