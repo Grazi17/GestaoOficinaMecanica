@@ -1,0 +1,13 @@
+
+target/
+
+
+logs/
+
+
+.classpath
+.project
+.settings/
+
+
+resources/database.properties
